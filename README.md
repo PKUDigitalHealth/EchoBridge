@@ -60,6 +60,34 @@ pip install torch torchvision transformers numpy tqdm scikit-learn
 
 The text encoder defaults to [`ncbi/MedCPT-Article-Encoder`](https://huggingface.co/ncbi/MedCPT-Article-Encoder).
 
+## Pretrained Weights
+
+Pretrained checkpoints are available on Hugging Face: [`XiaochengFang/EchoBridge`](https://huggingface.co/XiaochengFang/EchoBridge).
+
+| File | Description | Link |
+| --- | --- | --- |
+| `best_model.pth` | EchoBridge alignment model (CSPP + APBC) | [download](https://huggingface.co/XiaochengFang/EchoBridge/blob/main/best_model.pth) |
+| `best_linear_head.pth` | Frozen linear probing head (EchoNext, 100% budget) | [download](https://huggingface.co/XiaochengFang/EchoBridge/blob/main/best_linear_head.pth) |
+
+Place the downloaded files as:
+
+```text
+outputs/EchoNext/align/best_model.pth
+outputs/EchoNext/linear_probing/best_linear_head.pth
+```
+
+Or download with Hugging Face CLI:
+
+```bash
+pip install -U huggingface_hub
+huggingface-cli download XiaochengFang/EchoBridge best_model.pth \
+  --local-dir outputs/EchoNext/align
+huggingface-cli download XiaochengFang/EchoBridge best_linear_head.pth \
+  --local-dir outputs/EchoNext/linear_probing
+```
+
+
+
 ## Data Preparation
 
 EchoBridge expects paired ECG--echo-text samples plus a label CSV keyed by `ECG_Id`. Supported storage formats (NPZ / LMDB) and field definitions are documented in [`data/README.md`](data/README.md).
@@ -102,7 +130,7 @@ Key loss weights:
 | `--lambda_prototype_cons` | 0.5 | ECG/text prototype consistency |
 | `--lambda2` | 0.1 | Shared--private decoupling |
 
-## Prompt-based Inference (Zero-shot)
+## Prompt-based Inference
 
 ```bash
 python zeroshot/zeroshot.py \
