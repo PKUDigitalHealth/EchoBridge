@@ -1,6 +1,4 @@
-# EchoBridge
-
-**EchoBridge: Long-Tail-Aware ECG--Echocardiography Text Alignment for Echocardiography-Derived Cardiac Findings**
+# EchoBridge: Long-Tail-Aware ECG--Echocardiography Text Alignment for Echocardiography-Derived Cardiac Findings
 
 <p align="center">
   <img src="assets/framework.png" alt="EchoBridge framework" width="90%"/>
