@@ -1,0 +1,11 @@
+{
+  "prototype_cols": [
+    "Left ventricular systolic dysfunction",
+    "Left ventricular hypertrophy",
+    "Moderate or severe aortic regurgitation",
+    "Moderate or severe aortic stenosis",
+    "Moderate or severe tricuspid regurgitation",
+    "Moderate or severe mitral regurgitation",
+    "Moderate or severe pulmonic regurgitation"
+  ]
+}
